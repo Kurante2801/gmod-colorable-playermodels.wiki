@@ -22,3 +22,8 @@ Finally mode the `models` folder you compiled into the addon's root folder (wher
 This error happens because there are spaces in the names, you can fix this with Notepadd++ using regular expressions.<br>
 You can find `%(.+) = (.+)` and replace with `"%$1" = "$2"` and make sure to set Search Mode to Regular extension
 ![Regex Instructions](https://i.imgur.com/FyL4Ubb.png)
+
+## Moving materials
+On the .QC file you specified where the model's materials are located, you need to move them from where they were to where you specified.<br>
+Additionally you need to edit all `.vmt` files' `$basetexture` property to match the new path. Using Notepad++ you can use Replace in Files, located on the search menu under the Replace tab (set Search Mode to Normal). **Make sure you search for both forward backspace `/` and backwards backspace `\` since some textures use both at the same time**<br>
+![Replace all Instructions](https://i.imgur.com/qgoPwy8.png)
