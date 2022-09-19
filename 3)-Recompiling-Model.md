@@ -27,3 +27,9 @@ You can find `%(.+) = (.+)` and replace with `"%$1" = "$2"` and make sure to set
 On the .QC file you specified where the model's materials are located, you need to move them from where they were to where you specified.<br>
 Additionally you need to edit all `.vmt` files' `$basetexture` property to match the new path. Using Notepad++ you can use Replace in Files, located on the search menu under the Replace tab (set Search Mode to Normal). **Make sure you search for both forward backspace `/` and backwards backspace `\` since some textures use both at the same time**<br>
 ![Replace all Instructions](https://i.imgur.com/qgoPwy8.png)
+
+## Editing Lua file
+Inside `lua/autorun` there will be a `.lua` file, rename it and open it.<br>
+If the file has lines for NPCs, delete them, only `player_manager.AddValidModel` and `player_manager.AddValidHands`(if there are custom arms/hands) should remain normally (if you find a `hook.Add("Think", some_name, function()` then leave it and just change where `some_name` would be and change the model path whererever you find it).<br>
+Finally change the model name and path for `player_manager.AddValidModel` and `player_manager.AddValidHands` to be the new model paths.
+![Lua File Instructions](https://i.imgur.com/9ero610.png)
