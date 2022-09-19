@@ -11,3 +11,49 @@ Go to the Channels tab, and if there's no Alpha channel, create it with the fold
 
 ## Importing image
 Using VTFEdit, go to `File > Import` and open the `.tga` file. If you made some parts not colorable, or the TGA already had an alpha layer that wasn't all white, make the Alpha Format be `DXT5`, otherwise make it `DXT1` to save on file size. I recommend making the Max Width and Max Height be 1024. Finally save it **(remember to save it as the same name at the same place it was before, VTFEdit will try to use the last export as the default name and that can make you override an old texture you were editing)**
+
+## Making colorable
+On the `.vmt` file, add these texts before the closing bracket. Depending on if the entire texture is colorable or only some parts are you'll have to add different text.
+
+<table>
+<tr>
+<th>All Colorable</th>
+<th>Some Parts Colorable</th>
+</tr>
+<td>
+
+```
+	"$blendtintbybasealpha" "0"
+	"$blendtintcoloroverbase" "1"
+	
+	Proxies
+	{
+		PlayerColor
+		{
+			resultVar	$color2
+			default		1 0 0
+		}
+	}
+```
+
+</td>
+<td>
+
+```
+	"$blendtintbybasealpha" "1"
+	"$blendtintcoloroverbase" "0"
+    
+	Proxies
+	{
+		PlayerColor
+		{
+			resultVar	$color2
+			default		1 0 0
+		}
+	}
+```
+
+</td>
+</table>
+
+![Instructions](https://i.imgur.com/2nEapdC.png)
