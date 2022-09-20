@@ -20,7 +20,7 @@ Finally mode the `models` folder you compiled into the addon's root folder (wher
 > unknown controller =
 
 This error happens because there are spaces in the names, you can fix this with Notepadd++ using regular expressions.<br>
-You can find `%(.+) = (.+)` and replace with `"%$1" = "$2"` and make sure to set Search Mode to Regular extension
+You can find `%(.+) = (.+)` and replace with `"%$1" = "$2"` and make sure to set Search Mode to Regular expression
 ![Regex Instructions](https://i.imgur.com/FyL4Ubb.png)
 
 ## Moving materials
